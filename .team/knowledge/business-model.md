@@ -3,6 +3,7 @@
 - 日期：2026-12-16（Asia/Shanghai）｜作者：data-expert｜共享任务：task-6
 - 状态：**未接真实支付、无真实用户/收入**；下文是待验证假设与实验设计，不是已发生事实。
 - 复算脚本：`scripts/business-economics.mjs`（只读、可 `node` 运行）；口径来源：`contracts/api.md`、`contracts/ux.md` §3.6/§4.2、`server/db.ts` 种子、`handoffs/data-expert.md`。
+- lead 事后观测：2026-12-17 00:04 前后 DSH 账户余额约 ¥75.91；与 23:22 的 ¥83.05 相差约 ¥7.14（余额快照，不是账单）。真实收入仍为 ¥0。
 
 ## 0. 一页结论
 
