@@ -1,0 +1,520 @@
+/* 客户分享页 `/q/:slug`：窄版纸质报价单 + 确认栏 + 打印样式（design.md §5.4 / §10）。 */
+
+.share-main {
+  padding-block: var(--space-7) var(--space-10);
+}
+
+.share-card {
+  position: relative;
+  width: 100%;
+  max-width: var(--container-share);
+  margin-inline: auto;
+  padding: var(--space-8);
+  background: var(--paper-raised);
+  border: var(--bw-1) solid var(--rule);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.share-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.share-label {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: var(--leading-ui);
+}
+
+.share-title {
+  margin-top: var(--space-2);
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.share-sub {
+  margin-top: var(--space-2);
+  color: var(--ink-3);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+}
+
+/* ---------- 已确认成功区 ---------- */
+.share-success {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: var(--bw-1) solid var(--rule-soft);
+}
+
+.share-success__text {
+  min-width: 0;
+}
+
+.share-success__title {
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+
+.share-success__desc {
+  margin-top: var(--space-2);
+  color: var(--ink-3);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+}
+
+.share-success__time {
+  margin-top: var(--space-2);
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-ui);
+}
+
+/* ---------- 明细表 ---------- */
+.share-table {
+  width: 100%;
+  margin-top: var(--space-6);
+}
+
+.share-table thead th {
+  padding: 0 0 var(--space-2);
+  border-bottom: var(--bw-1) solid var(--rule);
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: var(--leading-ui);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.share-table thead th.is-right {
+  text-align: right;
+}
+
+.share-table tbody th,
+.share-table tbody td {
+  padding: var(--space-3) 0;
+  border-bottom: var(--bw-1) solid var(--rule-soft);
+  vertical-align: top;
+}
+
+.share-table tbody th {
+  color: var(--ink);
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: var(--leading-ui);
+  text-align: left;
+}
+
+.share-table td {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-ui);
+  white-space: nowrap;
+}
+
+.share-table td.is-right {
+  text-align: right;
+}
+
+.share-table .share-table__line {
+  color: var(--ink);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.share-item__name {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.share-item__mobile-meta {
+  display: none;
+  margin-top: var(--space-1);
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-ui);
+  white-space: nowrap;
+}
+
+/* ---------- 合计区 ---------- */
+.share-totals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.share-totals__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-ui);
+}
+
+.share-totals__row .num {
+  white-space: nowrap;
+}
+
+.share-total {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: var(--bw-2) solid var(--ink);
+}
+
+.share-total::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--space-1);
+  border-top: var(--bw-1) solid var(--rule-soft);
+}
+
+.share-total__label {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-ui);
+}
+
+.share-total__amount {
+  color: var(--ink);
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* ---------- 确认区 ---------- */
+.share-confirm {
+  margin-top: var(--space-6);
+}
+
+.share-confirm__note {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-ui);
+}
+
+.share-confirm-inline {
+  margin-top: var(--space-4);
+}
+
+.share-accept-error {
+  margin-top: var(--space-3);
+}
+
+.share-confirm-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-bottom-bar);
+  padding: var(--space-3) var(--space-4) calc(var(--space-3) + var(--safe-bottom));
+  background: var(--paper-raised);
+  border-top: var(--bw-1) solid var(--ink);
+  box-shadow: var(--shadow-float);
+}
+
+.share-confirm-bar .error-bar {
+  margin-bottom: var(--space-2);
+}
+
+.share-confirm-bar .btn {
+  min-height: 48px;
+}
+
+.share-footnote {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: var(--bw-1) solid var(--rule-soft);
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+/* ---------- 骨架 ---------- */
+.skeleton--share-label {
+  width: 64px;
+  height: 12px;
+}
+
+.skeleton--share-title {
+  width: 62%;
+  height: 36px;
+  margin-top: var(--space-4);
+}
+
+.skeleton--share-sub {
+  width: 40%;
+  height: 14px;
+  margin-top: var(--space-3);
+}
+
+.share-skeleton__items {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-6);
+}
+
+.share-skeleton__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: var(--bw-1) solid var(--rule-soft);
+}
+
+.skeleton--share-item {
+  width: 46%;
+  height: 16px;
+}
+
+.skeleton--share-amount {
+  width: 20%;
+  height: 16px;
+}
+
+.skeleton--share-total {
+  width: 54%;
+  height: 48px;
+  margin-top: var(--space-5);
+  margin-left: auto;
+}
+
+/* ---------- 移动端（仅屏幕，打印保持表格） ---------- */
+@media screen and (max-width: 767px) {
+  .share-main {
+    padding-block: var(--space-5) calc(var(--share-bar-h) + var(--safe-bottom) + var(--space-6));
+  }
+
+  .share-card {
+    padding: var(--space-5);
+  }
+
+  .share-title {
+    font-size: var(--text-2xl);
+  }
+
+  .share-sub {
+    font-size: var(--text-sm);
+  }
+
+  .share-success {
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-5);
+  }
+
+  .share-success__title {
+    font-size: var(--text-lg);
+  }
+
+  .share-success__desc {
+    font-size: var(--text-sm);
+  }
+
+  .share-table {
+    display: block;
+    margin-top: var(--space-5);
+  }
+
+  .share-table thead {
+    display: none;
+  }
+
+  .share-table tbody {
+    display: block;
+  }
+
+  .share-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name name"
+      "meta total";
+    align-items: end;
+    column-gap: var(--space-4);
+    row-gap: var(--space-1);
+    padding: var(--space-3) 0;
+    border-bottom: var(--bw-1) solid var(--rule-soft);
+  }
+
+  .share-table tbody th {
+    display: contents;
+  }
+
+  .share-item__name {
+    grid-area: name;
+    display: block;
+    color: var(--ink);
+    font-size: var(--text-md);
+    font-weight: 500;
+    line-height: var(--leading-ui);
+    overflow-wrap: anywhere;
+  }
+
+  .share-item__mobile-meta {
+    display: block;
+    grid-area: meta;
+    margin-top: 0;
+    color: var(--ink-3);
+    font-size: var(--text-sm);
+    line-height: var(--leading-ui);
+    white-space: nowrap;
+  }
+
+  .share-table__qty,
+  .share-table__price {
+    display: none;
+  }
+
+  .share-table tbody td.share-table__line {
+    display: block;
+    grid-area: total;
+    padding: 0;
+    border: 0;
+    color: var(--ink);
+    font-size: var(--text-md);
+    font-weight: 600;
+    line-height: var(--leading-ui);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .share-total {
+    margin-top: var(--space-2);
+    padding-top: var(--space-4);
+  }
+
+  .share-total__amount {
+    font-size: var(--text-3xl);
+  }
+
+  .share-footnote {
+    margin-top: var(--space-5);
+  }
+}
+
+/* ---------- 打印（仅分享页，浅色 A4） ---------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .no-print,
+  .site-header,
+  .share-confirm-bar,
+  .share-confirm-inline,
+  .toast,
+  .skip-link,
+  footer .no-print {
+    display: none !important;
+  }
+
+  .page {
+    min-height: 0;
+  }
+
+  .share-main {
+    padding: 0 !important;
+  }
+
+  .share-page .container {
+    max-width: none;
+    padding: 0;
+  }
+
+  .share-card {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #fff;
+  }
+
+  .share-table {
+    display: table;
+    width: 100%;
+  }
+
+  .share-table thead {
+    display: table-header-group;
+  }
+
+  .share-table tbody th {
+    display: table-cell;
+  }
+
+  .share-item__mobile-meta {
+    display: none !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr,
+  .share-total,
+  .share-accepted,
+  .share-success {
+    break-inside: avoid;
+  }
+
+  .seal {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .share-page .badge {
+    background: transparent !important;
+    border-color: #000 !important;
+    color: #000 !important;
+  }
+
+  .share-page .share-success {
+    border-bottom: var(--bw-1) solid #000;
+  }
+
+  .share-page .share-success__desc,
+  .share-page .share-success__time,
+  .share-page .share-sub,
+  .share-page .share-label,
+  .share-page .share-total__label,
+  .share-page .share-footnote {
+    color: #000 !important;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

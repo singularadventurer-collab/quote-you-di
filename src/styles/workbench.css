@@ -1,0 +1,451 @@
+/* 报价工作台 `/app`：统计账头 + 账本式报价列表（桌面）/ 纵向卡片（<1024）。 */
+
+.workbench-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-block: var(--space-7) var(--space-10);
+}
+
+.workbench-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.workbench-head__copy {
+  min-width: 0;
+}
+
+.workbench-title {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+}
+
+.workbench-sub {
+  margin-top: var(--space-2);
+  color: var(--ink-3);
+  font-size: var(--text-md);
+}
+
+.workbench-new {
+  flex: none;
+}
+
+.workbench-loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ---------- 统计账头 ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  background: var(--paper-raised);
+  border: var(--bw-1) solid var(--rule);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-5) var(--space-6);
+}
+
+.stat + .stat {
+  border-left: var(--bw-1) solid var(--rule);
+}
+
+.stat__label {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-ui);
+}
+
+.stat__value {
+  color: var(--ink);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.stat__sub {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.stats--skeleton .stat {
+  gap: var(--space-2);
+}
+
+.stat__sk-label {
+  width: 40%;
+  height: 14px;
+}
+
+.stat__sk-value {
+  width: 68%;
+  height: 28px;
+}
+
+.stat__sk-sub {
+  width: 52%;
+  height: 12px;
+}
+
+/* ---------- 报价面板 ---------- */
+.quote-panel {
+  background: var(--paper-raised);
+  border: var(--bw-1) solid var(--rule);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.quote-panel__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-5) var(--space-6) var(--space-4);
+}
+
+.quote-panel__title {
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+
+.quote-panel__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+
+.quote-list__head,
+.quote-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) 104px 132px 132px 92px 128px 48px;
+  column-gap: var(--space-3);
+  align-items: center;
+  padding-inline: var(--space-4);
+}
+
+.quote-list__head {
+  padding-block: var(--space-2);
+  background: var(--paper-sunken);
+  border-top: var(--bw-1) solid var(--rule);
+  border-bottom: var(--bw-1) solid var(--rule-soft);
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  line-height: var(--leading-ui);
+}
+
+.quote-row {
+  position: relative;
+  min-height: 64px;
+  padding-block: var(--space-3);
+  border-top: var(--bw-1) solid var(--rule-soft);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.quote-row:first-child {
+  border-top: 0;
+}
+
+.quote-row:hover {
+  background: var(--paper-hover);
+}
+
+.quote-row__identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.quote-row__link {
+  color: var(--ink);
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: var(--leading-ui);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: var(--radius-xs);
+}
+
+.quote-row__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.quote-row__link:hover,
+.quote-row__link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quote-row__updated {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.quote-row__health,
+.quote-row__status {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+
+.quote-row__total,
+.quote-row__hourly {
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: var(--ink);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.quote-row__margin {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.quote-row__cell-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.quote-row__actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.quote-row__delete {
+  z-index: 2;
+}
+
+/* 1024–1199：隐藏「利润率」列 */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .quote-list__head,
+  .quote-row {
+    grid-template-columns: minmax(0, 2.2fr) 104px 132px 132px 128px 48px;
+  }
+
+  .quote-list__margin-col,
+  .quote-row__margin {
+    display: none;
+  }
+}
+
+/* <1024：列表降级为纵向卡片（不使用横向表格） */
+@media (max-width: 1023px) {
+  .quote-list__head {
+    display: none;
+  }
+
+  .quote-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .quote-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "identity actions"
+      "health status"
+      "total hourly";
+    align-items: start;
+    gap: var(--space-3) var(--space-4);
+    padding: var(--space-4);
+    min-height: 0;
+  }
+
+  .quote-row__identity {
+    grid-area: identity;
+  }
+
+  .quote-row__actions {
+    grid-area: actions;
+    align-self: start;
+    margin: calc(var(--space-2) * -1) calc(var(--space-3) * -1) 0 0;
+  }
+
+  .quote-row__health {
+    grid-area: health;
+  }
+
+  .quote-row__status {
+    grid-area: status;
+    justify-self: end;
+  }
+
+  .quote-row__total {
+    grid-area: total;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .quote-row__hourly {
+    grid-area: hourly;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    text-align: right;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .quote-row__margin {
+    display: none;
+  }
+
+  .quote-row__cell-label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+    display: block;
+    color: var(--ink-3);
+    font-size: var(--text-xs);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .quote-row__link {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: normal;
+  }
+}
+
+/* ---------- 骨架 ---------- */
+.quote-skeleton {
+  display: flex;
+  flex-direction: column;
+}
+
+.quote-skeleton__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px 132px 132px;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4);
+  border-top: var(--bw-1) solid var(--rule-soft);
+}
+
+.skeleton--name {
+  width: 60%;
+  height: 18px;
+}
+
+.skeleton--badge {
+  width: 72px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton--num {
+  width: 84px;
+  height: 18px;
+  justify-self: end;
+}
+
+/* ---------- 移动端 ---------- */
+@media (max-width: 767px) {
+  .workbench-main {
+    gap: var(--space-5);
+    padding-block: var(--space-5) var(--space-9);
+  }
+
+  .workbench-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+  }
+
+  .workbench-title {
+    font-size: var(--text-2xl);
+  }
+
+  .workbench-new {
+    width: 100%;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .stat + .stat {
+    border-left: 0;
+  }
+
+  .stat:nth-child(even) {
+    border-left: var(--bw-1) solid var(--rule);
+  }
+
+  .stat:nth-child(n + 3) {
+    border-top: var(--bw-1) solid var(--rule);
+  }
+
+  .stat__value {
+    font-size: var(--text-xl);
+  }
+
+  .quote-panel__bar {
+    padding: var(--space-4);
+  }
+
+  .quote-skeleton__row {
+    grid-template-columns: 1fr 84px;
+  }
+
+  .quote-skeleton__row .skeleton--badge,
+  .quote-skeleton__row .skeleton--num:nth-of-type(n + 3) {
+    display: none;
+  }
+}

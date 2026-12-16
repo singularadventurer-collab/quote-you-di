@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+coverage/
+
+# runtime database (never commit)
+data/*.sqlite
+data/*.sqlite-*
+data/*.sqlite*
+data/*.db
+data/*.pid
+
+# local env / logs
+.env
+.env.local
+*.log
+
+# OS noise
+.DS_Store
