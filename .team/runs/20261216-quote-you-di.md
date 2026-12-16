@@ -35,6 +35,7 @@ protocol_issues: 2
 - 晋升：architect R-007（跨端共用纯函数/整数单位/夹具）、backend R-025（公开投影白名单）、backend P-012（pnpm 12 构建批准）、backend P-013（唯一键原子幂等）、frontend R-013（StrictMode GET 去重）、visual-designer R-007（多档状态不只靠颜色）、data-expert R-007（种子数据/余额快照不等于商业证据）。
 - 已清理本轮 inbox 候选（恢复为处理前内容）；`lint-memory.py` 0 error / 4 条既有 warning。
 - 未跑 evals/matrix 的完整黄金任务集：本轮是真实项目演练，不是规则库大改版；下一轮若继续晋升/改 skill 必须补。
+- 晋升后召回检查：让 frontend 重读新 R-013，并只读核对 `SharePage.tsx` / `SharePage.test.tsx`；它正确指出 `startedRef` 的 `slug#attempt` 去重及 StrictMode 单次 GET 断言（只是召回正确，不是效率对照证据）。
 
 ## 协议问题（2）
 
